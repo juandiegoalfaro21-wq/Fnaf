@@ -57,7 +57,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         : '#ff8f00';
 
   return (
-    <div className="absolute inset-0 z-20 flex flex-col justify-between p-8 md:p-14 pointer-events-none">
+    <div className="absolute inset-0 z-20 flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-20 pointer-events-none">
       {/* Flash fugaz de ojos brillantes en la pantalla de inicio */}
       {flashFace && (
         <div className="fixed inset-0 z-10 pointer-events-none flex items-center justify-center bg-black/55">
@@ -107,20 +107,20 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       </div>
 
       {/* Título principal y menú (lado izquierdo sobre espacio calmado) */}
-      <div className="relative z-20 max-w-xl my-auto">
+      <div className="relative z-20 max-w-xl xl:max-w-2xl my-auto">
         <div className="animate-vhs-flicker">
           <h1
-            className="font-display text-5xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tight text-zinc-100 leading-[0.95]"
+            className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase tracking-tight text-zinc-100 leading-[0.94]"
             style={{ textShadow: '3px 0 rgba(220,38,38,0.45), -2px 0 rgba(34,197,94,0.3)' }}
           >
             Noches en el Refugio
           </h1>
-          <p className="font-vhs text-3xl sm:text-4xl text-red-500 mt-2 tracking-wider">
+          <p className="font-vhs text-3xl sm:text-4xl lg:text-5xl text-red-500 mt-2 tracking-wider">
             “Patitas Felices”
           </p>
         </div>
 
-        <nav className="mt-10 flex flex-col items-start gap-3 pointer-events-auto">
+        <nav className="mt-8 lg:mt-12 flex flex-col items-start gap-3 lg:gap-3.5 pointer-events-auto">
           <button
             type="button"
             onClick={onNewGame}
@@ -200,7 +200,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       {/* Modales internos (sin backdrop-blur sobre WebGL) */}
       {modal !== 'none' && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/85 p-4 pointer-events-auto">
-          <div className="w-full max-w-md border border-zinc-700 bg-zinc-950 p-6 text-zinc-200">
+          <div className="w-full max-w-md lg:max-w-lg border border-zinc-700 bg-zinc-950 p-6 lg:p-7 text-zinc-200">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
               <h2 className="font-vhs text-2xl tracking-widest uppercase text-white">
                 {modal === 'continue' && 'Seleccionar Noche'}

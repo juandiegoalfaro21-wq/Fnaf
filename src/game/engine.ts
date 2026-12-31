@@ -58,8 +58,8 @@ export class ShelterGameEngine {
   private options: GameOptions = {
     volume: 0.72,
     muted: false,
-    vhsGrain: 0.65,
-    lowResMode: true,
+    vhsGrain: 0.55,
+    lowResMode: false,
     showSubtitles: true,
   };
 
@@ -230,9 +230,10 @@ export class ShelterGameEngine {
     if (this.isSoftwareGl) {
       this.renderer.setPixelRatio(1);
     } else {
+      const dpr = window.devicePixelRatio || 1;
       const targetRatio = this.options.lowResMode
-        ? 0.55 // Auténtico 3D de baja resolución estilo VHS
-        : Math.min(window.devicePixelRatio, 1.5);
+        ? Math.min(0.78, Math.max(0.62, 720 / Math.max(h, 720))) // Estilo VHS legible incluso en 1440p/4K
+        : Math.min(dpr, 2.0);
       this.renderer.setPixelRatio(targetRatio);
     }
     this.renderer.setSize(w, h, false);
@@ -247,7 +248,16 @@ export class ShelterGameEngine {
     if (this.disposed) return;
     const w = Math.max(1, this.container.clientWidth || window.innerWidth);
     const h = Math.max(1, this.container.clientHeight || window.innerHeight);
-    this.camera.aspect = w / h;
+    const aspect = w / h;
+    this.camera.aspect = aspect;
+    // Ajustar FOV dinámicamente para pantallas muy anchas (21:9) o más cuadradas (4:3)
+    if (aspect < 1.35) {
+      this.camera.fov = Math.min(78, 62 + (1.35 - aspect) * 26);
+    } else if (aspect > 1.9) {
+      this.camera.fov = Math.max(52, 62 - (aspect - 1.9) * 14);
+    } else {
+      this.camera.fov = 62;
+    }
     this.camera.updateProjectionMatrix();
     this.applyResolution();
   }
@@ -782,10 +792,16 @@ export class ShelterGameEngine {
       this.titleFlashTimer = this.titleFlashActive ? 0.14 : 2.8 + Math.random() * 2.5;
     }
 
-    // En la pantalla de título se ven la puerta/oficina y las siluetas en la penumbra
-    const sway = Math.sin(this.elapsed * 0.35) * 0.65;
-    this.camera.position.set(sway, 2.05, -26.2 + Math.cos(this.elapsed * 0.25) * 0.4);
-    _targetLook.set(0, 1.55, -32.2);
+    // En pantallas grandes/anchas, desplazar las siluetas ligeramente a la derecha
+    // para que el título descanse sobre el espacio oscuro calmado de la izquierda
+    const wideOffset = this.camera.aspect >= 1.45 ? -1.45 : 0;
+    const sway = Math.sin(this.elapsed * 0.35) * 0.52;
+    this.camera.position.set(
+      wideOffset + sway,
+      2.05,
+      -26.0 + Math.cos(this.elapsed * 0.25) * 0.38
+    );
+    _targetLook.set(wideOffset * 0.7, 1.55, -32.2);
     this.camera.lookAt(_targetLook);
 
     if (this.titleFlashActive) {

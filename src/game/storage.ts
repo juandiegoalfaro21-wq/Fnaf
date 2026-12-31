@@ -5,8 +5,8 @@ const STORAGE_KEY = 'patitas_felices_save_v1';
 export const DEFAULT_OPTIONS: GameOptions = {
   volume: 0.72,
   muted: false,
-  vhsGrain: 0.65,
-  lowResMode: true,
+  vhsGrain: 0.55,
+  lowResMode: false,
   showSubtitles: true,
 };
 

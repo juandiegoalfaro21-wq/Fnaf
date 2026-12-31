@@ -141,15 +141,15 @@ export const CameraMonitor: React.FC<CameraMonitorProps> = ({
       )}
 
       {/* Minimapa interactivo (esquina inferior derecha) */}
-      <div className="absolute bottom-20 right-6 w-72 sm:w-80 h-48 bg-black/82 border border-zinc-600/80 p-2 pointer-events-auto">
-        <div className="text-[10px] text-zinc-400 tracking-widest mb-1 flex justify-between">
+      <div className="absolute bottom-20 lg:bottom-8 right-6 lg:right-8 w-72 sm:w-80 lg:w-96 xl:w-[26rem] bg-black/82 border border-zinc-600/80 p-2.5 lg:p-3 pointer-events-auto">
+        <div className="text-[10px] lg:text-xs text-zinc-400 tracking-widest mb-1.5 flex justify-between">
           <span>MAPA DEL REFUGIO</span>
           <span>TECLAS 1–8</span>
         </div>
-        <div className="relative w-full h-36 border border-zinc-800 bg-zinc-950/90">
+        <div className="relative w-full h-36 lg:h-48 xl:h-52 border border-zinc-800 bg-zinc-950/90">
           {/* Oficina en el fondo */}
           <div
-            className="absolute border border-amber-500/70 bg-amber-950/30 text-[9px] text-amber-300 flex items-center justify-center"
+            className="absolute border border-amber-500/70 bg-amber-950/30 text-[9px] lg:text-[11px] text-amber-300 flex items-center justify-center"
             style={{ left: '38%', top: '78%', width: '24%', height: '18%' }}
           >
             OFICINA
@@ -168,7 +168,7 @@ export const CameraMonitor: React.FC<CameraMonitorProps> = ({
                   top: `${cam.mapY}%`,
                   transform: 'translate(-50%, -50%)',
                 }}
-                className={`absolute px-1.5 py-0.5 text-[10px] font-vhs tracking-wider border transition-colors cursor-pointer whitespace-nowrap ${
+                className={`absolute px-1.5 lg:px-2 py-0.5 lg:py-1 text-[10px] lg:text-xs font-vhs tracking-wider border transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-emerald-700 border-emerald-300 text-white z-10'
                     : failed
@@ -184,11 +184,11 @@ export const CameraMonitor: React.FC<CameraMonitorProps> = ({
       </div>
 
       {/* Botón rápido para bajar monitor */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 pointer-events-auto">
+      <div className="absolute bottom-5 lg:bottom-8 left-1/2 -translate-x-1/2 pointer-events-auto">
         <button
           type="button"
           onClick={onCloseMonitor}
-          className="px-6 py-2 bg-black/85 border border-emerald-400/70 text-emerald-200 hover:bg-emerald-950/60 font-vhs text-2xl tracking-widest cursor-pointer"
+          className="px-6 lg:px-8 py-2 lg:py-2.5 bg-black/85 border border-emerald-400/70 text-emerald-200 hover:bg-emerald-950/60 font-vhs text-2xl lg:text-3xl tracking-widest cursor-pointer whitespace-nowrap"
         >
           BAJAR MONITOR [ESPACIO]
         </button>

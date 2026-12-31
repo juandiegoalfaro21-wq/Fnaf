@@ -200,7 +200,7 @@ export const Minigame8Bit: React.FC<Minigame8BitProps> = ({
           ref={canvasRef}
           width={320}
           height={200}
-          className="w-[min(92vw,640px)] aspect-[16/10]"
+          className="w-[min(92vw,840px)] max-h-[65vh] aspect-[16/10]"
           style={{ imageRendering: 'pixelated' }}
         />
       </div>

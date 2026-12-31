@@ -52,19 +52,19 @@ export const GameHUD: React.FC<GameHUDProps> = ({
   return (
     <div className="absolute inset-0 z-10 pointer-events-none">
       {/* Superior Izquierda: Reloj y Noche */}
-      <div className="absolute top-4 left-5 flex flex-col gap-0.5">
-        <div className="font-vhs text-4xl leading-none text-white tabular-nums tracking-wider">
+      <div className="absolute top-4 left-5 lg:top-6 lg:left-8 flex flex-col gap-0.5">
+        <div className="font-vhs text-4xl lg:text-5xl leading-none text-white tabular-nums tracking-wider">
           {hourLabel}
         </div>
-        <div className="text-xs text-zinc-400 tracking-wider">
+        <div className="text-xs lg:text-sm text-zinc-400 tracking-wider">
           {hud.nightTitle} · {hud.nightSubtitle}
         </div>
       </div>
 
       {/* Superior Derecha: Batería, Consumo y Controles */}
-      <div className="absolute top-4 right-5 flex items-start gap-4">
+      <div className="absolute top-4 right-5 lg:top-6 lg:right-8 flex items-start gap-4 lg:gap-6">
         <div className="text-right">
-          <div className="flex items-center justify-end gap-1.5 font-vhs text-3xl leading-none tabular-nums text-white">
+          <div className="flex items-center justify-end gap-1.5 font-vhs text-3xl lg:text-4xl leading-none tabular-nums text-white">
             <BatteryCharging
               className={`w-5 h-5 ${
                 hud.battery <= 20
@@ -155,30 +155,30 @@ export const GameHUD: React.FC<GameHUDProps> = ({
       {!hud.monitorOpen && (
         <>
           {/* Panel Izquierdo: Puerta + Luz */}
-          <div className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 flex flex-col gap-2.5 pointer-events-auto">
+          <div className="absolute left-3 sm:left-5 lg:left-8 top-1/2 -translate-y-1/2 flex flex-col gap-3 pointer-events-auto">
             <button
               type="button"
               onClick={onToggleLeftDoor}
-              className={`flex flex-col items-center justify-center w-20 py-2.5 border text-xs cursor-pointer transition-colors ${
+              className={`flex flex-col items-center justify-center w-20 lg:w-24 xl:w-28 py-2.5 lg:py-3.5 border text-xs cursor-pointer transition-colors ${
                 hud.leftDoorClosed
                   ? 'bg-red-900/90 border-red-400 text-white'
                   : 'bg-black/80 border-zinc-600 text-zinc-200 hover:border-white'
               }`}
             >
               {hud.leftDoorClosed ? (
-                <DoorClosed className="w-5 h-5 mb-1" />
+                <DoorClosed className="w-5 h-5 lg:w-6 lg:h-6 mb-1" />
               ) : (
-                <DoorOpen className="w-5 h-5 mb-1" />
+                <DoorOpen className="w-5 h-5 lg:w-6 lg:h-6 mb-1" />
               )}
-              <span className="font-vhs text-lg leading-none">PUERTA I</span>
-              <span className="text-[10px] text-zinc-400 mt-0.5">[A]</span>
+              <span className="font-vhs text-lg lg:text-2xl leading-none">PUERTA I</span>
+              <span className="text-[10px] lg:text-xs text-zinc-400 mt-0.5">[A]</span>
             </button>
 
             <button
               type="button"
               onClick={onToggleLeftLight}
               disabled={hud.leftLightBurned}
-              className={`flex flex-col items-center justify-center w-20 py-2.5 border text-xs transition-colors ${
+              className={`flex flex-col items-center justify-center w-20 lg:w-24 xl:w-28 py-2.5 lg:py-3.5 border text-xs transition-colors ${
                 hud.leftLightBurned
                   ? 'bg-zinc-950 border-zinc-800 text-zinc-600 cursor-not-allowed'
                   : hud.leftLightOn
@@ -186,12 +186,12 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                     : 'bg-black/80 border-zinc-600 text-zinc-200 hover:border-amber-300 cursor-pointer'
               }`}
             >
-              <Lightbulb className="w-5 h-5 mb-1" />
-              <span className="font-vhs text-lg leading-none">
+              <Lightbulb className="w-5 h-5 lg:w-6 lg:h-6 mb-1" />
+              <span className="font-vhs text-lg lg:text-2xl leading-none">
                 {hud.leftLightBurned ? 'FUNDIDA' : 'LUZ I'}
               </span>
               {!hud.leftLightBurned && (
-                <span className="text-[10px] text-zinc-400 mt-0.5 tabular-nums">
+                <span className="text-[10px] lg:text-xs text-zinc-400 mt-0.5 tabular-nums">
                   [Q] {hud.leftLightHeat}%
                 </span>
               )}
@@ -199,30 +199,30 @@ export const GameHUD: React.FC<GameHUDProps> = ({
           </div>
 
           {/* Panel Derecho: Puerta + Luz */}
-          <div className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 flex flex-col gap-2.5 pointer-events-auto">
+          <div className="absolute right-3 sm:right-5 lg:right-8 top-1/2 -translate-y-1/2 flex flex-col gap-3 pointer-events-auto">
             <button
               type="button"
               onClick={onToggleRightDoor}
-              className={`flex flex-col items-center justify-center w-20 py-2.5 border text-xs cursor-pointer transition-colors ${
+              className={`flex flex-col items-center justify-center w-20 lg:w-24 xl:w-28 py-2.5 lg:py-3.5 border text-xs cursor-pointer transition-colors ${
                 hud.rightDoorClosed
                   ? 'bg-red-900/90 border-red-400 text-white'
                   : 'bg-black/80 border-zinc-600 text-zinc-200 hover:border-white'
               }`}
             >
               {hud.rightDoorClosed ? (
-                <DoorClosed className="w-5 h-5 mb-1" />
+                <DoorClosed className="w-5 h-5 lg:w-6 lg:h-6 mb-1" />
               ) : (
-                <DoorOpen className="w-5 h-5 mb-1" />
+                <DoorOpen className="w-5 h-5 lg:w-6 lg:h-6 mb-1" />
               )}
-              <span className="font-vhs text-lg leading-none">PUERTA D</span>
-              <span className="text-[10px] text-zinc-400 mt-0.5">[D]</span>
+              <span className="font-vhs text-lg lg:text-2xl leading-none">PUERTA D</span>
+              <span className="text-[10px] lg:text-xs text-zinc-400 mt-0.5">[D]</span>
             </button>
 
             <button
               type="button"
               onClick={onToggleRightLight}
               disabled={hud.rightLightBurned}
-              className={`flex flex-col items-center justify-center w-20 py-2.5 border text-xs transition-colors ${
+              className={`flex flex-col items-center justify-center w-20 lg:w-24 xl:w-28 py-2.5 lg:py-3.5 border text-xs transition-colors ${
                 hud.rightLightBurned
                   ? 'bg-zinc-950 border-zinc-800 text-zinc-600 cursor-not-allowed'
                   : hud.rightLightOn
@@ -230,12 +230,12 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                     : 'bg-black/80 border-zinc-600 text-zinc-200 hover:border-amber-300 cursor-pointer'
               }`}
             >
-              <Lightbulb className="w-5 h-5 mb-1" />
-              <span className="font-vhs text-lg leading-none">
+              <Lightbulb className="w-5 h-5 lg:w-6 lg:h-6 mb-1" />
+              <span className="font-vhs text-lg lg:text-2xl leading-none">
                 {hud.rightLightBurned ? 'FUNDIDA' : 'LUZ D'}
               </span>
               {!hud.rightLightBurned && (
-                <span className="text-[10px] text-zinc-400 mt-0.5 tabular-nums">
+                <span className="text-[10px] lg:text-xs text-zinc-400 mt-0.5 tabular-nums">
                   [E] {hud.rightLightHeat}%
                 </span>
               )}
@@ -243,11 +243,11 @@ export const GameHUD: React.FC<GameHUDProps> = ({
           </div>
 
           {/* Barra Inferior Central: Ducto (Compuerta) + Monitor */}
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3 pointer-events-auto">
+          <div className="absolute bottom-5 lg:bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-3 lg:gap-4 pointer-events-auto">
             <button
               type="button"
               onClick={onToggleVent}
-              className={`flex items-center gap-2 px-4 py-2 border font-vhs text-2xl tracking-wider cursor-pointer transition-colors ${
+              className={`flex items-center gap-2 px-4 lg:px-6 py-2 lg:py-2.5 border font-vhs text-2xl lg:text-3xl tracking-wider cursor-pointer transition-colors whitespace-nowrap ${
                 hud.ventClosed
                   ? 'bg-emerald-900/90 border-emerald-400 text-white'
                   : 'bg-black/82 border-zinc-600 text-zinc-200 hover:border-emerald-300'
@@ -260,7 +260,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
             <button
               type="button"
               onClick={onToggleMonitor}
-              className="flex items-center gap-2 px-5 py-2 bg-black/85 border border-zinc-400 text-white hover:bg-zinc-900 font-vhs text-2xl tracking-wider cursor-pointer transition-colors"
+              className="flex items-center gap-2 px-5 lg:px-7 py-2 lg:py-2.5 bg-black/85 border border-zinc-400 text-white hover:bg-zinc-900 font-vhs text-2xl lg:text-3xl tracking-wider cursor-pointer transition-colors whitespace-nowrap"
             >
               <Monitor className="w-5 h-5" />
               <span>MONITOR [ESPACIO]</span>

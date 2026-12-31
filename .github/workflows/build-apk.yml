@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -26,12 +29,12 @@ jobs:
 
       - name: Instalar dependencias y compilar juego web
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
 
-      - name: Preparar proyecto Android con Capacitor
+      - name: Preparar proyecto Android con Capacitor 6
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android --no-save
+          npm install --legacy-peer-deps --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           if [ ! -d "android" ]; then
             npx cap add android
           fi
@@ -42,9 +45,21 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Patitas-Felices.apk
 
-      - name: Subir APK descargable
+      - name: Subir APK en pestaña Actions
         uses: actions/upload-artifact@v4
         with:
           name: Patitas-Felices-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Patitas-Felices.apk
+
+      - name: Publicar APK en Releases (descarga directa)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: Patitas Felices APK (Android)
+          body: Descarga el archivo **Patitas-Felices.apk** e instálalo directamente en tu teléfono Android.
+          files: Patitas-Felices.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
