@@ -1,0 +1,12 @@
+{
+  "appId": "com.patitasfelices.noches",
+  "appName": "Patitas Felices",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#030303",
+    "allowMixedContent": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

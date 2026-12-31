@@ -1,0 +1,6 @@
+{
+  "name": "Noches en el Refugio: Patitas Felices",
+  "description": "Juego de terror y supervivencia en 3D con estética VHS donde sobrevives cinco noches vigilando el refugio abandonado Patitas Felices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
